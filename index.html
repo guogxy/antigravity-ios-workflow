@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iOS Multi-AI Workflow (2026) — Antigravity / Codex + 2× Gemini Pro + GPT Pro + OpenAI dots + Grok Bot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #FFFFFF;
+  --ink: #0F172A;
+  --ink2: #334155;
+  --mute: #475569;
+  --hair: #CBD5E1;
+  --accent: #1D4ED8;
+  --accent-text: #1E3A8A;
+  --accent-2: #0F766E;
+  --accent-2-text: #115E59;
+  --font-sans: "IBM Plex Sans", "Noto Sans SC", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--paper); color: var(--ink); font-family: var(--font-sans); font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+body { margin: 0; padding: 36px clamp(20px, 9vw, 108px) 84px; background: var(--paper); color: var(--ink); }
+a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+code { font-family: var(--font-mono); font-size: 13.5px; color: var(--ink); border-bottom: 1px solid var(--hair); padding: 0 2px; }
+
+/* Language visibility */
+html[data-lang="zh"] .lang-en, html[data-lang="zh"] .lang-ja { display: none !important; }
+html[data-lang="en"] .lang-zh, html[data-lang="en"] .lang-ja { display: none !important; }
+html[data-lang="ja"] .lang-zh, html[data-lang="ja"] .lang-en { display: none !important; }
+
+/* Top language bar */
+.topbar {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  padding-bottom: 16px; margin-bottom: 36px; border-bottom: 1px solid var(--hair);
+}
+.topbar-meta { font-family: var(--font-mono); font-size: 12.5px; color: var(--mute); }
+.lang-switch { display: inline-flex; gap: 6px; }
+.lang-btn {
+  appearance: none; background: transparent; border: 1px solid var(--hair); color: var(--ink2);
+  font-family: var(--font-sans); font-size: 13px; font-weight: 600; padding: 6px 14px; cursor: pointer;
+}
+.lang-btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+.lang-btn:hover:not([aria-pressed="true"]) { border-color: var(--ink); color: var(--ink); }
+
+.measure { max-width: 68ch; }
+.hero h1 { font-size: clamp(32px, 4.2vw, 48px); font-weight: 700; line-height: 1.2; letter-spacing: -0.025em; margin: 0 0 18px; text-wrap: balance; max-width: 26ch; }
+.deck { font-size: 17.5px; line-height: 1.65; color: var(--ink2); margin: 0 0 32px; max-width: 66ch; }
+
+.metric-strip {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;
+  border-top: 2px solid var(--ink); border-bottom: 1px solid var(--hair); padding: 22px 0; margin-bottom: 36px;
+}
+.metric-num { font-size: clamp(28px, 3.2vw, 40px); font-weight: 700; line-height: 1.1; color: var(--accent-text); white-space: nowrap; }
+.metric-num.teal { color: var(--accent-2-text); }
+.metric-label { font-size: 14px; font-weight: 600; color: var(--ink); margin-top: 6px; }
+.metric-note { font-size: 13.5px; line-height: 1.5; color: var(--mute); margin-top: 4px; }
+
+.sec { margin-top: 60px; }
+h2 { font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; line-height: 1.25; margin: 0 0 18px; padding-top: 16px; border-top: 1px solid var(--hair); }
+h3 { font-size: 18px; font-weight: 600; margin: 22px 0 8px; color: var(--ink); }
+p { margin: 0 0 14px; color: var(--ink2); }
+p strong { color: var(--ink); }
+
+figure { margin: 24px 0 32px; padding: 0; }
+.fig-title { font-size: 16px; font-weight: 600; color: var(--ink); margin: 0 0 10px; }
+figcaption { font-size: 13px; color: var(--mute); margin-top: 8px; }
+
+.table-wrap { width: 100%; overflow-x: auto; margin: 20px 0 24px; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.55; }
+thead th { font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; text-align: left; color: var(--ink); padding: 10px 12px 10px 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+tbody td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--hair); color: var(--ink2); vertical-align: top; }
+tbody td:first-child { font-weight: 600; color: var(--ink); min-width: 130px; }
+
+.split-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 20px; }
+.col-rule { border-top: 2px solid var(--accent); padding-top: 12px; }
+.col-rule.teal { border-top-color: var(--accent-2); }
+
+ul.clean-list, ol.step-list { margin: 10px 0 18px; padding: 0; list-style: none; }
+ul.clean-list li { position: relative; padding-left: 16px; margin-bottom: 10px; color: var(--ink2); }
+ul.clean-list li::before { content: ""; position: absolute; left: 0; top: 11px; width: 6px; height: 2px; background: var(--accent); }
+ol.step-list { counter-reset: sop; }
+ol.step-list li { position: relative; padding: 12px 0 14px 40px; border-top: 1px solid var(--hair); color: var(--ink2); }
+ol.step-list li::before { counter-increment: sop; content: "0" counter(sop); position: absolute; left: 0; top: 12px; font-family: var(--font-mono); font-size: 14px; font-weight: 600; color: var(--accent-text); }
+
+.dark-band { margin: 64px calc(-1 * clamp(20px, 9vw, 108px)) 0; padding: 56px clamp(20px, 9vw, 108px); background: #0F172A; color: #F8FAFC; }
+.dark-band h2, .dark-band h3, .dark-band strong { color: #F8FAFC; }
+.dark-band h2 { border-top-color: #334155; }
+.dark-band p, .dark-band li { color: #CBD5E1; }
+.dark-band a { color: #93C5FD; }
+.dark-band code { color: #F8FAFC; border-bottom-color: #475569; }
+.prompt-block { margin: 12px 0 20px; padding: 14px 0 14px 16px; border-left: 2px solid #60A5FA; font-family: var(--font-mono); font-size: 13px; line-height: 1.6; color: #E2E8F0; white-space: pre-wrap; word-break: break-word; }
+
+ol.sources-list { margin: 14px 0 0; padding-left: 22px; columns: 2; column-gap: 32px; font-size: 13.5px; color: var(--mute); }
+ol.sources-list li { break-inside: avoid; margin-bottom: 6px; }
+
+@media (max-width: 820px) {
+  .metric-strip, .split-2 { grid-template-columns: 1fr; }
+  ol.sources-list { columns: 1; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Language switcher">
+  <div class="topbar-meta">2026-12-03 · iOS Multi-AI Workflow Guide</div>
+  <div class="lang-switch" role="group" aria-label="Select Language">
+    <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="true">中文</button>
+    <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">English</button>
+    <button type="button" class="lang-btn" data-set-lang="ja" aria-pressed="false">日本語</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <h1>
+    <span class="lang-zh">主力本地跑编译，双浏览器分流配额，把 GPT Pro 留给最硬的 iOS 骨头</span>
+    <span class="lang-en">Compile Locally, Split Quotas Across Two Browsers, Reserve GPT Pro for the Hardest iOS Bottlenecks</span>
+    <span class="lang-ja">ローカルでビルドを回し、2ブラウザで枠を分離し、GPT Proは最難関のiOS課題に温存する</span>
+  </h1>
+  <p class="deck">
+    <span class="lang-zh">截至 2026 年 12 月 3 日，OpenAI 的 <strong>dots</strong> 与 SpaceXSI 的 <strong>Grok Bot / Grok Build 2.0</strong>（原 Cursor）都已是成熟上线的 24/7 云端代理；同时 OpenAI 本月起将 ChatGPT 与 Codex 并入共享 Token 额度池。面向 iOS 26+（Swift / SwiftUI / Metal / RAW 等本地重编译项目），用“本地主力 + 双浏览器 Gemini Pro + 异步事件总线”才能真正协同提速。</span>
+    <span class="lang-en">As of December 3, 2026, OpenAI <strong>dots</strong> and SpaceXSI <strong>Grok Bot / Grok Build 2.0</strong> (formerly Cursor) are live 24/7 cloud agents, while OpenAI now shares a single token pool across ChatGPT and Codex. For iOS 26+ (Swift / SwiftUI / Metal / RAW) projects, pairing a local primary engine with dual-browser Gemini Pro and an async event bus unlocks real speed without quota collisions.</span>
+    <span class="lang-ja">2026年12月3日現在、OpenAI <strong>dots</strong>とSpaceXSI <strong>Grok Bot / Grok Build 2.0</strong>（旧Cursor）は稼働中の24時間クラウドエージェントとなり、OpenAIはChatGPTとCodexのトークン枠を統合しました。iOS 26+開発では「ローカル主力＋2ブラウザ分離Gemini Pro＋非同期イベントバス」で役割分担するのが最適解です。</span>
+  </p>
+
+  <p class="measure">
+    <span class="lang-zh">以下价格、额度和版本为 2026 年 12 月 3 日原稿快照。实际可用功能和限制取决于地区、计划与账号。</span>
+    <span class="lang-en">The prices, limits, and versions below reflect the December 3, 2026 draft. Availability and limits vary by region, plan, and account.</span>
+    <span class="lang-ja">以下の価格、上限、バージョンは2026年12月3日の原稿時点のものです。利用できる機能や上限は地域、プラン、アカウントによって異なります。</span>
+  </p>
+  <div class="metric-strip">
+    <div>
+      <div class="metric-num">$39.98/mo</div>
+      <div class="metric-label">
+        <span class="lang-zh">双号 Gemini Pro 算力账</span>
+        <span class="lang-en">2× Gemini AI Pro Economics</span>
+        <span class="lang-ja">Gemini Pro 2アカウントの費用対効果</span>
+      </div>
+      <div class="metric-note">
+        <span class="lang-zh">两套独立 5 小时/周配额，换取 8× Free 算力、30 个并发 Task 与 100 个定时任务（日本区合计 ¥5,800/月），不到 Ultra 5×（$99.99/月）一半。</span>
+        <span class="lang-en">Two isolated 5-hour/weekly windows yielding 8× Free compute, 30 concurrent Tasks, and 100 active schedules—less than half the cost of AI Ultra 5× ($99.99/mo).</span>
+        <span class="lang-ja">独立した5時間/週間枠を2系統確保し、Free比8倍の計算枠・同時30タスク・定期100件を実現（日本円 ¥5,800/月）。AI Ultra 5×（$99.99/月）の半額以下。</span>
+      </div>
+    </div>
+    <div>
+      <div class="metric-num teal">
+        <span class="lang-zh">共享额度池</span>
+        <span class="lang-en">Shared Pool</span>
+        <span class="lang-ja">共有トークン枠</span>
+      </div>
+      <div class="metric-label">
+        <span class="lang-zh">2026 年 12 月 OpenAI 核心变局</span>
+        <span class="lang-en">Dec 2026 OpenAI Quota Shift</span>
+        <span class="lang-ja">2026年12月のOpenAI枠仕様変更</span>
+      </div>
+      <div class="metric-note">
+        <span class="lang-zh">ChatGPT（非 Instant）与 Codex 现共享同一 Token 池；dots 聊天免费，但其拉起的 Codex/Work 任务扣减共享额度。</span>
+        <span class="lang-en">ChatGPT (non-Instant) and Codex now draw from one shared token pool. Chatting with your dot is free, but Codex/Work runs it spawns consume that pool.</span>
+        <span class="lang-ja">ChatGPT（非Instant）とCodexが同一枠を共有。dotとの会話自体は無料だが、dotが起動するCodex/Workタスクは共有枠を消費。</span>
+      </div>
+    </div>
+    <div>
+      <div class="metric-num">0 Conflicts</div>
+      <div class="metric-label">
+        <span class="lang-zh">本地与网页协同的工程底线</span>
+        <span class="lang-en">Local-to-Web Engineering Floor</span>
+        <span class="lang-ja">ローカル×Web連携の競合ゼロ原則</span>
+      </div>
+      <div class="metric-note">
+        <span class="lang-zh">RepoPrompt CE / Repomix 切片送入网页，产出 <code>Plan.md</code> 交回本地 Worktree，配合 <code>XcodeWrite</code> 护航 <code>.pbxproj</code>。</span>
+        <span class="lang-en">Slice context with RepoPrompt CE / Repomix, hand back <code>Plan.md</code> to isolated Git worktrees, and use <code>XcodeWrite</code> for <code>.pbxproj</code> safety.</span>
+        <span class="lang-ja">RepoPrompt CE / Repomixで最小コンテキストを抽出し、<code>Plan.md</code>をローカルWorktreeへ戻し、<code>XcodeWrite</code>で<code>.pbxproj</code>を保護。</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="sec">
+    <h2>
+      <span class="lang-zh">五层协同分工与 2026 年 12 月配额矩阵</span>
+      <span class="lang-en">5-Layer Role Matrix &amp; December 2026 Quota Rules</span>
+      <span class="lang-ja">5層連携アーキテクチャと2026年12月クォータ制約</span>
+    </h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th><span class="lang-zh">层级</span><span class="lang-en">Layer</span><span class="lang-ja">レイヤー</span></th>
+            <th><span class="lang-zh">工具与账号</span><span class="lang-en">Tool &amp; Account</span><span class="lang-ja">ツール・アカウント</span></th>
+            <th><span class="lang-zh">iOS 开发核心职责</span><span class="lang-en">Core iOS Dev Role</span><span class="lang-ja">iOS開発での役割</span></th>
+            <th><span class="lang-zh">2026 年 12 月关键约束</span><span class="lang-en">Dec 2026 Key Constraint</span><span class="lang-ja">2026年12月の重要制約</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="lang-zh">L1 本地主力</span><span class="lang-en">L1 Local Primary</span><span class="lang-ja">L1 ローカル主力</span></td>
+            <td><strong>Antigravity 2.0</strong> (App v2.31.2 / <code>agy</code>) or <strong>Codex</strong> (CLI v0.173.0)</td>
+            <td><span class="lang-zh">读写本地 Swift/Metal 代码，调用 <code>MobileBuildMCP</code> 与 <code>xcrun mcpbridge</code> 编译与预览。</span><span class="lang-en">Edit Swift/Metal locally; run builds, tests, and previews via <code>MobileBuildMCP</code> &amp; <code>xcrun mcpbridge</code>.</span><span class="lang-ja">ローカルのSwift/Metalを編集し、<code>MobileBuildMCP</code>と<code>xcrun mcpbridge</code>でビルド・テスト実行。</span></td>
+            <td><span class="lang-zh">Antigravity <a href="https://fastero.com/blog/google-antigravity" target="_blank" rel="noopener noreferrer">严禁第三方套壳登录</a>；Codex 与 ChatGPT <a href="https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits" target="_blank" rel="noopener noreferrer">共享 Token 池</a>。</span><span class="lang-en">Antigravity <a href="https://fastero.com/blog/google-antigravity" target="_blank" rel="noopener noreferrer">bans 3rd-party wrappers</a>; Codex shares <a href="https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits" target="_blank" rel="noopener noreferrer">ChatGPT token pool</a>.</span><span class="lang-ja">Antigravityは<a href="https://fastero.com/blog/google-antigravity" target="_blank" rel="noopener noreferrer">外部ラッパー禁止</a>；CodexはChatGPTと<a href="https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits" target="_blank" rel="noopener noreferrer">枠を共有</a>。</span></td>
+          </tr>
+          <tr>
+            <td><span class="lang-zh">L2 浏览器 1</span><span class="lang-en">L2 Browser 1</span><span class="lang-ja">L2 ブラウザ1</span></td>
+            <td><strong>Gemini Pro A</strong> (Safari, personal <code>@gmail.com</code>)</td>
+            <td><span class="lang-zh"><strong>Tasks in Gemini</strong>（云端 VM + <code>gh</code> CLI 巡检 PR/Issue、Gmail/Topic 监控）、Deep Research、Nano Banana 2.1 素材。</span><span class="lang-en"><strong>Tasks in Gemini</strong> (cloud VM + <code>gh</code> CLI PR/Issue triage, Gmail/Topic monitors), Deep Research, Nano Banana 2.1 assets.</span><span class="lang-ja"><strong>Tasks in Gemini</strong>（クラウドVM＋<code>gh</code> CLIによるPR/Issue巡回、Gmail監視）、Deep Research、Nano Banana 2.1素材生成。</span></td>
+            <td><span class="lang-zh">$19.99/月（¥2,900），15 并发 Task / 50 定时任务；绕过 <a href="https://support.google.com/gemini/thread/477506651/github-import-code-broken-in-gemini-%E2%80%94-sees-file-list-but-says-every-file-is-empty-unreadable?hl=en" target="_blank" rel="noopener noreferrer">GitHub Import <code>.zip</code> 缺陷</a>。</span><span class="lang-en">$19.99/mo, 15 concurrent Tasks / 50 schedules; avoid broken <a href="https://support.google.com/gemini/thread/477506651/github-import-code-broken-in-gemini-%E2%80%94-sees-file-list-but-says-every-file-is-empty-unreadable?hl=en" target="_blank" rel="noopener noreferrer">GitHub Import <code>.zip</code> bug</a>.</span><span class="lang-ja">¥2,900/月、同時15タスク/定期50件；<a href="https://support.google.com/gemini/thread/477506651/github-import-code-broken-in-gemini-%E2%80%94-sees-file-list-but-says-every-file-is-empty-unreadable?hl=en" target="_blank" rel="noopener noreferrer">GitHub Importの.zip不具合</a>回避が必須。</span></td>
+          </tr>
+          <tr>
+            <td><span class="lang-zh">L3 浏览器 2</span><span class="lang-en">L3 Browser 2</span><span class="lang-ja">L3 ブラウザ2</span></td>
+            <td><strong>Gemini Pro B</strong> (Chrome/Brave, 2nd <code>@gmail.com</code>)</td>
+            <td><span class="lang-zh"><strong>Gemini 4 Neon (High Thinking)</strong> 日常交互排障、Canvas 规格/原型草拟。</span><span class="lang-en"><strong>Gemini 4 Neon (High Thinking)</strong> interactive debugging and Canvas spec/prototype drafting.</span><span class="lang-ja"><strong>Gemini 4 Neon (High Thinking)</strong> 対話デバッグとCanvas仕様・プロトタイプ作成。</span></td>
+            <td><span class="lang-zh">独立 5 小时/周配额；新 Bug 必开新对话防重读历史耗光窗口。</span><span class="lang-en">Isolated 5h/weekly quota; open a fresh chat per bug to avoid full-history re-read drain.</span><span class="lang-ja">独立5時間/週間枠；履歴再読による消費を防ぐため課題ごとに新規チャット作成。</span></td>
+          </tr>
+          <tr>
+            <td><span class="lang-zh">L4 强推理 + 云队友</span><span class="lang-en">L4 Deep Reasoning + dots</span><span class="lang-ja">L4 深層推論 + dots</span></td>
+            <td><strong>ChatGPT Pro</strong> (GPT-6 Pro / 6.2 Astra) + <strong><a href="https://openai.com/index/introducing-dots/" target="_blank" rel="noopener noreferrer">OpenAI dots</a></strong></td>
+            <td><span class="lang-zh">攻克 Swift 6 并发死锁、Metal/CoreImage 管线优化、App Store 申诉；dots 24/7 盯反馈并提 Codex PR。</span><span class="lang-en">Solve Swift 6 concurrency deadlocks, Metal/CoreImage pipelines, App Store appeals; dots triages TestFlight feedback into Codex PRs.</span><span class="lang-ja">Swift 6並行デッドロック、Metal/CoreImage最適化、審査対応；dotsがフィードバックを監視しCodex PRを作成。</span></td>
+            <td><span class="lang-zh">Pro $100/$200/$500；Pro 200 Ultrafast 仅限 Codex 内 GPT-6.2 Sol；需限流 dots 自动派发。</span><span class="lang-en">Pro $100/$200/$500; Pro 200 Ultrafast is GPT-6.2 Sol in Codex only; gate dots' auto-Codex rules.</span><span class="lang-ja">Pro $100/$200/$500；Pro 200のUltrafastはCodex内6.2 Sol限定；dotsの自動起動ルール設定必須。</span></td>
+          </tr>
+          <tr>
+            <td><span class="lang-zh">L5 实时雷达 + 云 Mac</span><span class="lang-en">L5 Live Radar + Cloud Mac</span><span class="lang-ja">L5 リアルタイム + Cloud Mac</span></td>
+            <td><strong><a href="https://x.ai/bot" target="_blank" rel="noopener noreferrer">Grok Bot 1.0</a></strong> + <strong><a href="https://x.ai/build" target="_blank" rel="noopener noreferrer">Grok Build 2.0</a></strong> (ex-Cursor)</td>
+            <td><span class="lang-zh">检索 <strong>X 实时流</strong>排查 Xcode/iOS Beta 报错；Bugbot 审查；<strong>Mac 云端 VM</strong> 构建复现。</span><span class="lang-en">Search live <strong>X posts</strong> for Xcode/iOS beta regressions; Bugbot PR reviews; <strong>Cloud Mac VMs</strong> for iOS builds.</span><span class="lang-ja"><strong>Xリアルタイム検索</strong>でXcode/iOS Beta不具合を調査；Bugbotレビュー；<strong>クラウドMac VM</strong>でビルド検証。</span></td>
+            <td><span class="lang-zh">X Subscription Premium $30/月起含 Bot 与云代理；12 月 7 日起 GitHub/Slack 唤醒词改为 <code>@Build</code>。</span><span class="lang-en">X Subscription Premium from $30/mo; GitHub/Slack mention switches to <code>@Build</code> from Dec 7, 2026.</span><span class="lang-ja">X Subscription Premium 月$30〜；12月7日からGitHub/Slackのメンションが<code>@Build</code>へ移行。</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>
+      <span class="lang-zh">不用浏览器“点鼠标”：三条现代无头协同路线</span>
+      <span class="lang-en">No Browser Puppeteering: Three Modern Headless Integration Routes</span>
+      <span class="lang-ja">ブラウザ操作不要：3つのモダンなヘッドレス連携ルート</span>
+    </h2>
+    <p class="measure">
+      <span class="lang-zh">让 Antigravity 操控浏览器往网页输入框里贴字既慢又易触发风控。2026 年底真正稳妥的无浏览器协同，是把三家原生的<strong>事件触发 + 标准 MCP</strong>串成异步总线：</span>
+      <span class="lang-en">Having Antigravity puppeteer web chat boxes is slow, brittle, and risks account flags. The clean 2026 pattern connects each platform's native <strong>event triggers and MCP servers</strong> into an async bus:</span>
+      <span class="lang-ja">AntigravityにブラウザUIを操作させるのは遅く不安定です。2026年末の最適解は、各社ネイティブの<strong>イベントトリガーと標準MCP</strong>を非同期バスで繋ぐ構成です。</span>
+    </p>
+
+    <figure>
+      <div class="fig-title">
+        <span class="lang-zh">GitHub / Slack / Gmail 事件总线把本地 Antigravity 与三家云端 Agent 彻底解耦</span>
+        <span class="lang-en">An Event Bus (GitHub / Slack / Gmail) Decouples Local Antigravity from Cloud Agents</span>
+        <span class="lang-ja">GitHub / Slack / GmailのイベントバスがローカルAntigravityと3社のクラウドAgentを疎結合に繋ぐ</span>
+      </div>
+      <svg viewBox="0 0 700 290" width="100%" role="img" aria-label="Headless Multi-AI Event Bus Diagram">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+          </marker>
+        </defs>
+        <!-- Left: Local -->
+        <rect x="16" y="54" width="176" height="176" fill="none" stroke="#0F172A" stroke-width="2"/>
+        <text x="30" y="84" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#1E3A8A">LOCAL MAC</text>
+        <text x="30" y="112" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Antigravity / Codex</text>
+        <text x="30" y="138" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13" fill="#334155">• MobileBuildMCP</text>
+        <text x="30" y="160" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13" fill="#334155">• xcrun mcpbridge</text>
+        <text x="30" y="182" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13" fill="#334155">• codex exec</text>
+        <text x="30" y="204" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13" fill="#334155">• Slack / Gmail MCP</text>
+
+        <!-- Center: Bus -->
+        <line x1="192" y1="142" x2="246" y2="142" stroke="#1D4ED8" stroke-width="2" marker-end="url(#arr)"/>
+        <rect x="250" y="40" width="170" height="204" fill="#0F172A"/>
+        <text x="266" y="72" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#93C5FD">ASYNC BUS</text>
+        <text x="266" y="104" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">1. GitHub PR / Issue</text>
+        <text x="266" y="124" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="12.5" fill="#CBD5E1">gh pr create / @Build</text>
+        <text x="266" y="156" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">2. Private Slack</text>
+        <text x="266" y="176" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="12.5" fill="#CBD5E1">#ios-ops (dots + Grok)</text>
+        <text x="266" y="208" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">3. Gmail / Drive</text>
+        <text x="266" y="228" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="12.5" fill="#CBD5E1">[TASK-RESEARCH] tag</text>
+
+        <!-- Right: 3 Cloud Agents -->
+        <line x1="420" y1="78" x2="474" y2="78" stroke="#1D4ED8" stroke-width="2" marker-end="url(#arr)"/>
+        <rect x="478" y="34" width="206" height="68" fill="none" stroke="#1D4ED8" stroke-width="1.8"/>
+        <text x="492" y="60" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#0F172A">OpenAI dots / Work</text>
+        <text x="492" y="82" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="12.5" fill="#334155">Slack · Codex delegation</text>
+
+        <line x1="420" y1="142" x2="474" y2="142" stroke="#1D4ED8" stroke-width="2" marker-end="url(#arr)"/>
+        <rect x="478" y="110" width="206" height="68" fill="none" stroke="#0F766E" stroke-width="1.8"/>
+        <text x="492" y="136" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Grok Bot / Build 2.0</text>
+        <text x="492" y="158" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="12.5" fill="#334155">Slack @GrokBot · X Live · Mac VM</text>
+
+        <line x1="420" y1="206" x2="474" y2="206" stroke="#1D4ED8" stroke-width="2" marker-end="url(#arr)"/>
+        <rect x="478" y="186" width="206" height="68" fill="none" stroke="#1D4ED8" stroke-width="1.8"/>
+        <text x="492" y="212" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Gemini Pro Task VM</text>
+        <text x="492" y="234" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="12.5" fill="#334155">Gmail Monitor · gh CLI · Plan.md</text>
+      </svg>
+      <figcaption>
+        <span class="lang-zh">需要在 ChatGPT 或 Gemini Canvas 交互时，用 RepoPrompt CE 准备获准分享的最小代码切片，再手动贴入网页。</span>
+        <span class="lang-en">For interactive work in ChatGPT or Gemini Canvas, use RepoPrompt CE to prepare a small approved code excerpt and paste it into the web chat.</span>
+        <span class="lang-ja">ChatGPTやGemini Canvasで対話する場合は、RepoPrompt CEで共有許可済みのコードを必要最小限に絞り、Webチャットに貼り付けます。</span>
+      </figcaption>
+    </figure>
+
+    <div class="split-2">
+      <div class="col-rule">
+        <h3><span class="lang-zh">同步调用：使用 Codex CLI</span><span class="lang-en">Synchronous Review with Codex CLI</span><span class="lang-ja">Codex CLIで同期レビュー</span></h3>
+        <p><span class="lang-zh">从 iOS 项目的 worktree 通过 <code>codex exec --sandbox read-only --ephemeral -</code> 将诊断简报交给 Codex。OpenAI 已移除 <code>codex mcp-server</code>。<a href="https://learn.chatgpt.com/docs/cli/reference">Codex CLI 文档</a></span><span class="lang-en">From the iOS project worktree, pass a diagnostic brief to <code>codex exec --sandbox read-only --ephemeral -</code>. OpenAI has removed <code>codex mcp-server</code>. <a href="https://learn.chatgpt.com/docs/cli/reference">Codex CLI reference</a></span><span class="lang-ja">iOSプロジェクトのworktreeから <code>codex exec --sandbox read-only --ephemeral -</code> に診断用の資料を渡します。OpenAIは <code>codex mcp-server</code> を削除しました。<a href="https://learn.chatgpt.com/docs/cli/reference">Codex CLIリファレンス</a></span></p>
+      </div>
+      <div class="col-rule teal">
+        <h3><span class="lang-zh">异步交接：Gmail、Slack 和 GitHub</span><span class="lang-en">Async Handoffs with Gmail, Slack, and GitHub</span><span class="lang-ja">Gmail・Slack・GitHubで非同期連携</span></h3>
+        <p><span class="lang-zh">在 Gemini Tasks 中创建 Gmail 监控，可用 <code>[TASK-RESEARCH]</code> 匹配邮件主题。通过已连接的 Slack 会话联系 dots，通过已安装的 Grok Build 集成处理指定的 GitHub 或 Slack 任务。配置步骤见 <a href="https://github.com/guogxy/antigravity-ios-workflow/blob/main/TRIGGER_RULES.md">触发规则</a>。</span><span class="lang-en">Create a Gmail monitor in Gemini Tasks and use a subject marker such as <code>[TASK-RESEARCH]</code>. Reach dots through a connected Slack conversation and send selected GitHub or Slack tasks to the installed Grok Build integration. See the <a href="https://github.com/guogxy/antigravity-ios-workflow/blob/main/TRIGGER_RULES.md">setup and handoff rules</a>.</span><span class="lang-ja">Gemini TasksでGmailモニターを作成し、件名の <code>[TASK-RESEARCH]</code> などに一致させます。dotsは接続済みのSlack会話から、Grok Buildは導入済みのGitHubまたはSlack連携から利用します。設定は<a href="https://github.com/guogxy/antigravity-ios-workflow/blob/main/TRIGGER_RULES.md">連携ルール</a>を参照してください。</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark-band">
+    <h2>
+      <span class="lang-zh">可直接落地的仓库配置与交接模板</span>
+      <span class="lang-en">Ready-to-Use Repo Config &amp; Handoff Templates</span>
+      <span class="lang-ja">そのまま使える設定ファイル＆引き継ぎテンプレート</span>
+    </h2>
+    <p class="measure">
+      <span class="lang-zh">本仓库同步提供 <code>mcp_config.json</code>、<code>AGENTS.md</code> 与 <code>TRIGGER_RULES.md</code>。下方为跨端交接的核心规则摘要：</span>
+      <span class="lang-en">This repository ships ready-to-drop <code>mcp_config.json</code>, <code>AGENTS.md</code>, and <code>TRIGGER_RULES.md</code>. Core handoff prompts below:</span>
+      <span class="lang-ja">本リポジトリには<code>mcp_config.json</code>、<code>AGENTS.md</code>、<code>TRIGGER_RULES.md</code>を同梱しています。主要プロンプトの要点は以下の通りです。</span>
+    </p>
+    <div class="prompt-block">[Gemini Account A · Task VM Brief]
+Goal: Research Apple iOS 26+ APIs &amp; edge cases for [Module], inspect uploaded Repomix bundle, output Plan.md with exact Swift/Metal file list, Swift 6 Sendable/@MainActor risks, and MobileBuildMCP test commands.
+
+[GPT-6 Pro · Deep Reasoning Escalation]
+Context: RepoPrompt CE CodeMap + minimal Swift/Metal slice + Instruments/crash log. Local Antigravity failed twice. Return: (1) root-cause chain (file/line/queue), (2) minimal patch, (3) Plan.md execution steps.
+
+[Antigravity / Codex · Local Execution]
+Read AGENTS.md and Plan.md. Execute inside an isolated Git worktree; use XcodeWrite for new files; run MobileBuildMCP build + tests and RenderPreview before summarizing diff for merge.</div>
+  </section>
+
+  <section class="sec">
+    <h2>
+      <span class="lang-zh">日常开发 SOP 与 5 条 2026 年 12 月红线</span>
+      <span class="lang-en">Daily iOS Dev SOP &amp; 5 December 2026 Watch-Outs</span>
+      <span class="lang-ja">日々のiOS開発SOPと2026年12月の5つの注意点</span>
+    </h2>
+    <ol class="step-list">
+      <li><span class="lang-zh"><strong>早晨收菜与定方案</strong>：看 Gemini 账号 A 的隔夜 Task（App Store Connect 邮件 + <code>gh</code> Issue 汇总）并审批 OpenAI dots 提交的低风险 PR；敲定当天 <code>Plan.md</code>。</span><span class="lang-en"><strong>Morning Triage &amp; Plan</strong>: Review Gemini Account A's overnight Tasks (App Store Connect emails + <code>gh</code> triage) and approve low-risk PRs from OpenAI dots; lock <code>Plan.md</code>.</span><span class="lang-ja"><strong>朝のトリアージと計画確定</strong>：Gemini Aの夜間タスク（審査メール・<code>gh</code>集計）とdotsの低リスクPRを確認し、当日の<code>Plan.md</code>を確定。</span></li>
+      <li><span class="lang-zh"><strong>白天本地编译闭环</strong>：Antigravity / Codex 在独立 Worktree 中按 <code>Plan.md</code> 编码，用 <code>MobileBuildMCP</code> 编译单测、<code>RenderPreview</code> 检视 SwiftUI；常规提问走浏览器 2（Gemini 账号 B Neon）。</span><span class="lang-en"><strong>Local Build Loop</strong>: Execute <code>Plan.md</code> in an isolated worktree via Antigravity or Codex with <code>MobileBuildMCP</code> and <code>RenderPreview</code>; route quick Q&amp;A to Browser 2 (Gemini B Neon).</span><span class="lang-ja"><strong>ローカル実装ループ</strong>：隔離Worktree上でAntigravity/Codexが実装し、<code>MobileBuildMCP</code>と<code>RenderPreview</code>で検証。通常の相談はブラウザ2（Gemini B Neon）へ。</span></li>
+      <li><span class="lang-zh"><strong>硬骨头与 Beta 报错升级</strong>：连修两轮无解先运行 <code>codex exec</code> 或切片送 GPT-6 Pro；新版 Xcode/iOS 诡异回归直接问 Grok 查 X 实时帖。</span><span class="lang-en"><strong>Targeted Escalation</strong>: After 2 failed local attempts, run <code>codex exec</code> or slice to GPT-6 Pro; for Xcode/iOS beta regressions, ask Grok to scan live X posts first.</span><span class="lang-ja"><strong>難問・Beta不具合のエスカレーション</strong>：ローカル2回失敗で<code>codex exec</code>またはGPT-6 Proへ。Xcode/iOS Beta特有の不具合はGrokでXの最新投稿を検索。</span></li>
+      <li><span class="lang-zh"><strong>提测、素材与 24/7 值守</strong>：账号 A 用 Nano Banana 2.1 / Task <code>.svg</code> 出商店图与图标；合并前走 Codex <code>Auto-review</code> 或 Grok Bugbot；发版后交由 dots 与 Grok Bot 盯崩溃与舆情。</span><span class="lang-en"><strong>Ship &amp; 24/7 Watch</strong>: Generate store mockups/SVGs on Gemini A; gate merges with Codex <code>Auto-review</code> or Grok Bugbot; leave post-release crash &amp; X monitoring to dots and Grok Bot.</span><span class="lang-ja"><strong>リリースと24時間監視</strong>：Gemini Aでストア素材/SVG生成、Codex <code>Auto-review</code>やBugbotで最終確認し、リリース後はdotsとGrok Botで常時監視。</span></li>
+    </ol>
+    <ul class="clean-list">
+      <li><span class="lang-zh"><strong>严禁第三方套壳登录 Antigravity</strong>（Google 明文封号红线）；<strong>从终端启动 Antigravity</strong> 或写死绝对路径（Dock 启动不继承 <code>.zshrc</code>）。</span><span class="lang-en"><strong>Never use 3rd-party wrappers with Antigravity login</strong> (ban risk); <strong>launch Antigravity from terminal</strong> or hardcode paths (macOS Dock omits <code>.zshrc</code>).</span><span class="lang-ja"><strong>Antigravityへの外部ラッパー接続厳禁</strong>（BAN対象）；Dock起動は<code>.zshrc</code>を引き継がないため端末起動か絶対パス指定を徹底。</span></li>
+      <li><span class="lang-zh"><strong>守住 OpenAI 共享池</strong>：给 OpenAI dots 设好 Custom Rules，防止它无节制拉起云端 Codex 耗光 GPT-6 Pro 额度。</span><span class="lang-en"><strong>Protect the OpenAI shared pool</strong>: Set strict Custom Rules on OpenAI dots so it doesn't drain your GPT-6 Pro / Codex allowance on heavy tasks.</span><span class="lang-ja"><strong>OpenAI共有枠の保護</strong>：dotsのCustom Rulesで重いCodexタスクの自動起動を制限し、GPT-6 Pro枠の枯渇を防ぐ。</span></li>
+      <li><span class="lang-zh"><strong>绕过 Gemini GitHub Import <code>.zip</code> 缺陷</strong>，并杜绝向公共在线工具上传私有商业 iOS 源码（坚持本地 RepoPrompt CE / Repomix）。</span><span class="lang-en"><strong>Bypass Gemini's GitHub Import <code>.zip</code> bug</strong> with local Repomix/RepoPrompt CE bundles—never upload private iOS source to hosted third-party digest sites.</span><span class="lang-ja"><strong>GeminiのGitHub Import <code>.zip</code>不具合を回避</strong>するためローカルのRepomix/RepoPrompt CEで結合し、非公開ソースを外部Webサービスに上げない。</span></li>
+    </ul>
+  </section>
+
+  <section class="sec">
+    <h2>Sources</h2>
+    <ol class="sources-list">
+      <li><a href="https://fastero.com/blog/google-antigravity" target="_blank" rel="noopener noreferrer">Google Antigravity 2.0 Guide — Fastero</a></li>
+      <li><a href="https://github.com/getsentry/MobileBuildMCP" target="_blank" rel="noopener noreferrer">getsentry/MobileBuildMCP — GitHub</a></li>
+      <li><a href="https://learn.chatgpt.com/docs/cli/reference" target="_blank" rel="noopener noreferrer">Codex CLI Reference — OpenAI</a></li>
+      <li><a href="https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits" target="_blank" rel="noopener noreferrer">ChatGPT &amp; Codex Shared Usage Limits — OpenAI</a></li>
+      <li><a href="https://openai.com/index/introducing-dots/" target="_blank" rel="noopener noreferrer">Introducing dots — OpenAI</a></li>
+      <li><a href="https://www.developersdigest.tech/blog/chatgpt-mcp-event-triggered-automations" target="_blank" rel="noopener noreferrer">ChatGPT MCP Events — Developers Digest</a></li>
+      <li><a href="https://x.ai/bot" target="_blank" rel="noopener noreferrer">Grok Bot — SpaceXSI</a></li>
+      <li><a href="https://x.ai/build" target="_blank" rel="noopener noreferrer">Grok Build 2.0 — SpaceXSI</a></li>
+      <li><a href="https://www.sbbit.jp/article/cont1/188958" target="_blank" rel="noopener noreferrer">Cursor to Grok Build (@Build) — Business+IT</a></li>
+      <li><a href="https://support.google.com/gemini/answer/17094507?hl=en&amp;co=GENIE.Platform%3DAndroid" target="_blank" rel="noopener noreferrer">Tasks in Gemini — Google Help</a></li>
+      <li><a href="https://www.issoh.co.jp/tech/details/20295/" target="_blank" rel="noopener noreferrer">Google Workspace MCP GA — Issoh</a></li>
+      <li><a href="https://support.google.com/gemini/thread/477506651/github-import-code-broken-in-gemini-%E2%80%94-sees-file-list-but-says-every-file-is-empty-unreadable?hl=en" target="_blank" rel="noopener noreferrer">Gemini GitHub Import .zip Bug — Google Help</a></li>
+      <li><a href="https://github.com/repoprompt/repoprompt-ce" target="_blank" rel="noopener noreferrer">RepoPrompt CE — GitHub</a></li>
+      <li><a href="https://repomix.com/" target="_blank" rel="noopener noreferrer">Repomix — Codebase Packer</a></li>
+    </ol>
+  </section>
+</main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var buttons = document.querySelectorAll('[data-set-lang]');
+  var langMap = { zh: 'zh-CN', en: 'en', ja: 'ja' };
+  function applyLang(lang) {
+    if (!langMap[lang]) lang = 'zh';
+    root.setAttribute('data-lang', lang);
+    root.setAttribute('lang', langMap[lang]);
+    buttons.forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-set-lang') === lang ? 'true' : 'false');
+    });
+    try { localStorage.setItem('ios_ai_guide_lang', lang); } catch (e) {}
+  }
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () { applyLang(btn.getAttribute('data-set-lang')); });
+  });
+  var saved = null;
+  try { saved = localStorage.getItem('ios_ai_guide_lang'); } catch (e) {}
+  applyLang(saved || 'zh');
+})();
+</script>
+</body>
+</html>
