@@ -1,10 +1,10 @@
 # Integration setup and handoffs
 
-The public repository hosts the guide and example config. Use a private app repository or workspace for actual handoffs. The optional Xcode bridge and remote MCP entries are disabled by default. Each provider integration needs its own connection, permissions, and account availability.
+For the installable Gemini Tasks and Grok web workflow, start with the [iOS Handoff setup guide](skills/ios-handoff/SETUP.md). The optional MCP integrations below can also be configured independently. Use a private app repository or workspace for actual handoffs. The optional Xcode bridge and remote MCP entries are disabled by default. Each provider integration needs its own connection, permissions, and account availability.
 
 ## Local build and synchronous Codex review
 
-1. Install [MobileBuildMCP](https://github.com/getsentry/MobileBuildMCP) and verify that `mobilebuildmcp tools` can list tools. Merge the entries from [mcp_config.json](mcp_config.json) into your app workspace's `.agents/mcp_config.json` or your global `~/.gemini/config/mcp_config.json`. If the app cannot find the executable, set `command` to the absolute path reported by `command -v mobilebuildmcp`. In Antigravity, refresh MCP and verify that `mobilebuildmcp` connects. [Antigravity MCP configuration](https://antigravity.google/docs/mcp?tab=cli)
+1. Install [MobileBuildMCP](https://github.com/getsentry/MobileBuildMCP) and verify that `mobilebuildmcp tools` can list tools. Merge the entries from [mcp_config.json](examples/mcp_config.json) into your app workspace's `.agents/mcp_config.json` or your global `~/.gemini/config/mcp_config.json`. If the app cannot find the executable, set `command` to the absolute path reported by `command -v mobilebuildmcp`. In Antigravity, refresh MCP and verify that `mobilebuildmcp` connects. [Antigravity MCP configuration](https://antigravity.google/docs/mcp?tab=cli)
 2. Run `codex login status` to check the active authentication mode. Run `codex login` to use ChatGPT sign-in if needed. From the app's Git worktree, pass a reviewed brief to the read-only Codex CLI and bring the findings back to Antigravity. [Codex CLI reference](https://learn.chatgpt.com/docs/cli/reference)
 
 ```sh

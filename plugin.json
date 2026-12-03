@@ -1,0 +1,13 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "antigravity-ios-workflow",
+  "displayName": "iOS Handoff",
+  "version": "1.0.0",
+  "description": "Prepare Gemini and Grok briefs for an iOS issue and collect the findings in Antigravity.",
+  "repository": "https://github.com/guogxy/antigravity-ios-workflow",
+  "homepage": "https://guogxy.github.io/antigravity-ios-workflow/",
+  "license": "MIT",
+  "suggestedPrompts": [
+    "用 /ios-handoff 准备这个 iOS Issue 的 Gemini 和 Grok 任务简报。"
+  ]
+}

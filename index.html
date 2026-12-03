@@ -120,6 +120,11 @@ ol.sources-list li { break-inside: avoid; margin-bottom: 6px; }
     <span class="lang-en">Compile Locally, Split Quotas Across Two Browsers, Reserve GPT Pro for the Hardest iOS Bottlenecks</span>
     <span class="lang-ja">ローカルでビルドを回し、2ブラウザで枠を分離し、GPT Proは最難関のiOS課題に温存する</span>
   </h1>
+  <p class="measure">
+    <span class="lang-zh"><a href="https://github.com/guogxy/antigravity-ios-workflow/releases/latest/download/iOS-Handoff-macOS.zip">下载 iOS Handoff 插件（macOS）</a> · <a href="https://github.com/guogxy/antigravity-ios-workflow/blob/main/skills/ios-handoff/SETUP.md">配置 Gemini 和 Grok 网页派单</a></span>
+    <span class="lang-en"><a href="https://github.com/guogxy/antigravity-ios-workflow/releases/latest/download/iOS-Handoff-macOS.zip">Download iOS Handoff for macOS</a> · <a href="https://github.com/guogxy/antigravity-ios-workflow/blob/main/skills/ios-handoff/SETUP.md">Set up Gemini and Grok</a></span>
+    <span class="lang-ja"><a href="https://github.com/guogxy/antigravity-ios-workflow/releases/latest/download/iOS-Handoff-macOS.zip">iOS Handoff をダウンロード（macOS）</a> · <a href="https://github.com/guogxy/antigravity-ios-workflow/blob/main/skills/ios-handoff/SETUP.md">GeminiとGrokの連携設定</a></span>
+  </p>
   <p class="deck">
     <span class="lang-zh">截至 2026 年 12 月 3 日，OpenAI 的 <strong>dots</strong> 与 SpaceXSI 的 <strong>Grok Bot / Grok Build 2.0</strong>（原 Cursor）都已是成熟上线的 24/7 云端代理；同时 OpenAI 本月起将 ChatGPT 与 Codex 并入共享 Token 额度池。面向 iOS 26+（Swift / SwiftUI / Metal / RAW 等本地重编译项目），用“本地主力 + 双浏览器 Gemini Pro + 异步事件总线”才能真正协同提速。</span>
     <span class="lang-en">As of December 3, 2026, OpenAI <strong>dots</strong> and SpaceXSI <strong>Grok Bot / Grok Build 2.0</strong> (formerly Cursor) are live 24/7 cloud agents, while OpenAI now shares a single token pool across ChatGPT and Codex. For iOS 26+ (Swift / SwiftUI / Metal / RAW) projects, pairing a local primary engine with dual-browser Gemini Pro and an async event bus unlocks real speed without quota collisions.</span>
@@ -140,9 +145,9 @@ ol.sources-list li { break-inside: avoid; margin-bottom: 6px; }
         <span class="lang-ja">Gemini Pro 2アカウントの費用対効果</span>
       </div>
       <div class="metric-note">
-        <span class="lang-zh">两套独立 5 小时/周配额，换取 8× Free 算力、30 个并发 Task 与 100 个定时任务（日本区合计 ¥5,800/月），不到 Ultra 5×（$99.99/月）一半。</span>
-        <span class="lang-en">Two isolated 5-hour/weekly windows yielding 8× Free compute, 30 concurrent Tasks, and 100 active schedules—less than half the cost of AI Ultra 5× ($99.99/mo).</span>
-        <span class="lang-ja">独立した5時間/週間枠を2系統確保し、Free比8倍の計算枠・同時30タスク・定期100件を実現（日本円 ¥5,800/月）。AI Ultra 5×（$99.99/月）の半額以下。</span>
+        <span class="lang-zh">每个账号单独计量，用量每 5 小时刷新，另有每周上限。派单前检查接单账号的可用额度。</span>
+        <span class="lang-en">Each account has its own five-hour usage window and weekly cap. Check the receiving account before dispatch.</span>
+        <span class="lang-ja">利用枠はアカウントごとに管理され、5時間ごとの更新と週単位の上限があります。依頼前に受信アカウントの利用状況を確認します。</span>
       </div>
     </div>
     <div>
@@ -206,14 +211,14 @@ ol.sources-list li { break-inside: avoid; margin-bottom: 6px; }
           <tr>
             <td><span class="lang-zh">L2 浏览器 1</span><span class="lang-en">L2 Browser 1</span><span class="lang-ja">L2 ブラウザ1</span></td>
             <td><strong>Gemini Pro A</strong> (Safari, personal <code>@gmail.com</code>)</td>
-            <td><span class="lang-zh"><strong>Tasks in Gemini</strong>（云端 VM + <code>gh</code> CLI 巡检 PR/Issue、Gmail/Topic 监控）、Deep Research、Nano Banana 2.1 素材。</span><span class="lang-en"><strong>Tasks in Gemini</strong> (cloud VM + <code>gh</code> CLI PR/Issue triage, Gmail/Topic monitors), Deep Research, Nano Banana 2.1 assets.</span><span class="lang-ja"><strong>Tasks in Gemini</strong>（クラウドVM＋<code>gh</code> CLIによるPR/Issue巡回、Gmail監視）、Deep Research、Nano Banana 2.1素材生成。</span></td>
+            <td><span class="lang-zh"><strong>Tasks in Gemini</strong>（Gmail 监控接单，按任务简报查证，结果写入 Google Docs）、Deep Research、Nano Banana 2.1 素材。</span><span class="lang-en"><strong>Tasks in Gemini</strong> (Gmail monitors, brief-based research, Google Docs delivery), Deep Research, Nano Banana 2.1 assets.</span><span class="lang-ja"><strong>Tasks in Gemini</strong>（Gmail監視で依頼を受け、調査結果をGoogle Docsに保存）、Deep Research、Nano Banana 2.1素材生成。</span></td>
             <td><span class="lang-zh">$19.99/月（¥2,900），15 并发 Task / 50 定时任务；绕过 <a href="https://support.google.com/gemini/thread/477506651/github-import-code-broken-in-gemini-%E2%80%94-sees-file-list-but-says-every-file-is-empty-unreadable?hl=en" target="_blank" rel="noopener noreferrer">GitHub Import <code>.zip</code> 缺陷</a>。</span><span class="lang-en">$19.99/mo, 15 concurrent Tasks / 50 schedules; avoid broken <a href="https://support.google.com/gemini/thread/477506651/github-import-code-broken-in-gemini-%E2%80%94-sees-file-list-but-says-every-file-is-empty-unreadable?hl=en" target="_blank" rel="noopener noreferrer">GitHub Import <code>.zip</code> bug</a>.</span><span class="lang-ja">¥2,900/月、同時15タスク/定期50件；<a href="https://support.google.com/gemini/thread/477506651/github-import-code-broken-in-gemini-%E2%80%94-sees-file-list-but-says-every-file-is-empty-unreadable?hl=en" target="_blank" rel="noopener noreferrer">GitHub Importの.zip不具合</a>回避が必須。</span></td>
           </tr>
           <tr>
             <td><span class="lang-zh">L3 浏览器 2</span><span class="lang-en">L3 Browser 2</span><span class="lang-ja">L3 ブラウザ2</span></td>
             <td><strong>Gemini Pro B</strong> (Chrome/Brave, 2nd <code>@gmail.com</code>)</td>
             <td><span class="lang-zh"><strong>Gemini 4 Neon (High Thinking)</strong> 日常交互排障、Canvas 规格/原型草拟。</span><span class="lang-en"><strong>Gemini 4 Neon (High Thinking)</strong> interactive debugging and Canvas spec/prototype drafting.</span><span class="lang-ja"><strong>Gemini 4 Neon (High Thinking)</strong> 対話デバッグとCanvas仕様・プロトタイプ作成。</span></td>
-            <td><span class="lang-zh">独立 5 小时/周配额；新 Bug 必开新对话防重读历史耗光窗口。</span><span class="lang-en">Isolated 5h/weekly quota; open a fresh chat per bug to avoid full-history re-read drain.</span><span class="lang-ja">独立5時間/週間枠；履歴再読による消費を防ぐため課題ごとに新規チャット作成。</span></td>
+            <td><span class="lang-zh">独立的 5 小时用量窗口及每周上限；新 Bug 必开新对话防重读历史耗光窗口。</span><span class="lang-en">Separate five-hour window and weekly cap; open a fresh chat per bug to avoid full-history re-read drain.</span><span class="lang-ja">個別の5時間枠と週単位の上限；履歴再読による消費を防ぐため課題ごとに新規チャット作成。</span></td>
           </tr>
           <tr>
             <td><span class="lang-zh">L4 强推理 + 云队友</span><span class="lang-en">L4 Deep Reasoning + dots</span><span class="lang-ja">L4 深層推論 + dots</span></td>
@@ -222,9 +227,9 @@ ol.sources-list li { break-inside: avoid; margin-bottom: 6px; }
             <td><span class="lang-zh">Pro $100/$200/$500；Pro 200 Ultrafast 仅限 Codex 内 GPT-6.2 Sol；需限流 dots 自动派发。</span><span class="lang-en">Pro $100/$200/$500; Pro 200 Ultrafast is GPT-6.2 Sol in Codex only; gate dots' auto-Codex rules.</span><span class="lang-ja">Pro $100/$200/$500；Pro 200のUltrafastはCodex内6.2 Sol限定；dotsの自動起動ルール設定必須。</span></td>
           </tr>
           <tr>
-            <td><span class="lang-zh">L5 实时雷达 + 云 Mac</span><span class="lang-en">L5 Live Radar + Cloud Mac</span><span class="lang-ja">L5 リアルタイム + Cloud Mac</span></td>
+            <td><span class="lang-zh">L5 公开回归调查</span><span class="lang-en">L5 Regression Research</span><span class="lang-ja">L5 回帰不具合調査</span></td>
             <td><strong><a href="https://x.ai/bot" target="_blank" rel="noopener noreferrer">Grok Bot 1.0</a></strong> + <strong><a href="https://x.ai/build" target="_blank" rel="noopener noreferrer">Grok Build 2.0</a></strong> (ex-Cursor)</td>
-            <td><span class="lang-zh">检索 <strong>X 实时流</strong>排查 Xcode/iOS Beta 报错；Bugbot 审查；<strong>Mac 云端 VM</strong> 构建复现。</span><span class="lang-en">Search live <strong>X posts</strong> for Xcode/iOS beta regressions; Bugbot PR reviews; <strong>Cloud Mac VMs</strong> for iOS builds.</span><span class="lang-ja"><strong>Xリアルタイム検索</strong>でXcode/iOS Beta不具合を調査；Bugbotレビュー；<strong>クラウドMac VM</strong>でビルド検証。</span></td>
+            <td><span class="lang-zh">检索 <strong>X 实时流</strong>排查 Xcode/iOS Beta 报错；Bugbot 审查；在本地 Mac 或已配置的 macOS 机器上验证 iOS 构建。</span><span class="lang-en">Search live <strong>X posts</strong> for Xcode/iOS beta regressions; Bugbot PR reviews; verify iOS builds on a local or configured macOS machine.</span><span class="lang-ja"><strong>Xリアルタイム検索</strong>でXcode/iOS Beta不具合を調査；Bugbotレビュー；ローカルまたは構成済みのmacOS環境でビルド検証。</span></td>
             <td><span class="lang-zh">X Subscription Premium $30/月起含 Bot 与云代理；12 月 7 日起 GitHub/Slack 唤醒词改为 <code>@Build</code>。</span><span class="lang-en">X Subscription Premium from $30/mo; GitHub/Slack mention switches to <code>@Build</code> from Dec 7, 2026.</span><span class="lang-ja">X Subscription Premium 月$30〜；12月7日からGitHub/Slackのメンションが<code>@Build</code>へ移行。</span></td>
           </tr>
         </tbody>
@@ -285,12 +290,12 @@ ol.sources-list li { break-inside: avoid; margin-bottom: 6px; }
         <line x1="420" y1="142" x2="474" y2="142" stroke="#1D4ED8" stroke-width="2" marker-end="url(#arr)"/>
         <rect x="478" y="110" width="206" height="68" fill="none" stroke="#0F766E" stroke-width="1.8"/>
         <text x="492" y="136" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Grok Bot / Build 2.0</text>
-        <text x="492" y="158" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="12.5" fill="#334155">Slack @GrokBot · X Live · Mac VM</text>
+        <text x="492" y="158" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="12.5" fill="#334155">Email / Webhook · Google Docs</text>
 
         <line x1="420" y1="206" x2="474" y2="206" stroke="#1D4ED8" stroke-width="2" marker-end="url(#arr)"/>
         <rect x="478" y="186" width="206" height="68" fill="none" stroke="#1D4ED8" stroke-width="1.8"/>
-        <text x="492" y="212" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Gemini Pro Task VM</text>
-        <text x="492" y="234" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="12.5" fill="#334155">Gmail Monitor · gh CLI · Plan.md</text>
+        <text x="492" y="212" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Gemini Tasks</text>
+        <text x="492" y="234" font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="12.5" fill="#334155">Gmail Monitor · Google Docs</text>
       </svg>
       <figcaption>
         <span class="lang-zh">需要在 ChatGPT 或 Gemini Canvas 交互时，用 RepoPrompt CE 准备获准分享的最小代码切片，再手动贴入网页。</span>
@@ -318,9 +323,9 @@ ol.sources-list li { break-inside: avoid; margin-bottom: 6px; }
       <span class="lang-ja">そのまま使える設定ファイル＆引き継ぎテンプレート</span>
     </h2>
     <p class="measure">
-      <span class="lang-zh">本仓库同步提供 <code>mcp_config.json</code>、<code>AGENTS.md</code> 与 <code>TRIGGER_RULES.md</code>。下方为跨端交接的核心规则摘要：</span>
-      <span class="lang-en">This repository ships ready-to-drop <code>mcp_config.json</code>, <code>AGENTS.md</code>, and <code>TRIGGER_RULES.md</code>. Core handoff prompts below:</span>
-      <span class="lang-ja">本リポジトリには<code>mcp_config.json</code>、<code>AGENTS.md</code>、<code>TRIGGER_RULES.md</code>を同梱しています。主要プロンプトの要点は以下の通りです。</span>
+      <span class="lang-zh">本仓库同步提供 <code>examples/mcp_config.json</code>、<code>AGENTS.md</code> 与 <code>TRIGGER_RULES.md</code>。下方为跨端交接的核心规则摘要：</span>
+      <span class="lang-en">This repository ships ready-to-drop <code>examples/mcp_config.json</code>, <code>AGENTS.md</code>, and <code>TRIGGER_RULES.md</code>. Core handoff prompts below:</span>
+      <span class="lang-ja">本リポジトリには<code>examples/mcp_config.json</code>、<code>AGENTS.md</code>、<code>TRIGGER_RULES.md</code>を同梱しています。主要プロンプトの要点は以下の通りです。</span>
     </p>
     <div class="prompt-block">[Gemini Account A · Task VM Brief]
 Goal: Research Apple iOS 26+ APIs &amp; edge cases for [Module], inspect uploaded Repomix bundle, output Plan.md with exact Swift/Metal file list, Swift 6 Sendable/@MainActor risks, and MobileBuildMCP test commands.
@@ -354,6 +359,8 @@ Read AGENTS.md and Plan.md. Execute inside an isolated Git worktree; use XcodeWr
   <section class="sec">
     <h2>Sources</h2>
     <ol class="sources-list">
+      <li><a href="https://support.google.com/gemini/answer/16275805">Gemini Apps usage limits</a></li>
+      <li><a href="https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/choose-runtime">Grok Build runtime environments</a></li>
       <li><a href="https://fastero.com/blog/google-antigravity" target="_blank" rel="noopener noreferrer">Google Antigravity 2.0 Guide — Fastero</a></li>
       <li><a href="https://github.com/getsentry/MobileBuildMCP" target="_blank" rel="noopener noreferrer">getsentry/MobileBuildMCP — GitHub</a></li>
       <li><a href="https://learn.chatgpt.com/docs/cli/reference" target="_blank" rel="noopener noreferrer">Codex CLI Reference — OpenAI</a></li>
